@@ -46,6 +46,8 @@ export function pageMetadata({
     },
     twitter: {
       card: "summary_large_image",
+      site: "@atheodosiou91",
+      creator: "@atheodosiou91",
       title,
       description,
       images: [image ? absoluteUrl(image) : defaultImage],
@@ -63,6 +65,22 @@ export const identitySchema = {
       url: absoluteUrl("/about"),
       image: absoluteUrl("/images/profile.jpg"),
       jobTitle: siteConfig.role,
+      worksFor: {
+        "@type": "Organization",
+        name: "ARHS Developments Hellas",
+        url: siteConfig.links.arhsHellas,
+      },
+      alumniOf: [
+        {
+          "@type": "CollegeOrUniversity",
+          name: "Aristotle University of Thessaloniki",
+          url: "https://www.auth.gr",
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          name: "Technological Educational Institute of Thessaly",
+        },
+      ],
       description: siteConfig.description,
       homeLocation: {
         "@type": "Place",

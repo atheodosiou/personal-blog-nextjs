@@ -127,7 +127,7 @@ export default async function PostPage({ params }: PostPageProps) {
       </header>
       <div className="article-content">
         <div className="prose dark:prose-invert max-w-none">
-          <MDXContent code={post.body} />
+          <MDXContent code={post.body} priorityImage={post.header} />
         </div>
         {siteConfig.links.buymeacoffee && (
           <div className="article-support">
