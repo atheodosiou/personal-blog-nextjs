@@ -403,22 +403,22 @@ export default function Home() {
             </p>
             <div className="experience-row" data-reveal>
               <div>
-                <h3>ARHS Developments Hellas</h3>
-                <p>Senior Front-End Engineer</p>
+                <h3>ARHS Group</h3>
+                <p>Senior Frontend Engineer · Associate Manager</p>
               </div>
               <span>2022 — present</span>
             </div>
             <div className="experience-row" data-reveal>
               <div>
                 <h3>Netcompany–Intrasoft</h3>
-                <p>Senior Front-End Developer</p>
+                <p>Senior Frontend Developer</p>
               </div>
               <span>2020 — 2022</span>
             </div>
             <div className="experience-row" data-reveal>
               <div>
                 <h3>OR-CO</h3>
-                <p>Front-End Developer · Healthcare</p>
+                <p>Frontend Developer / Team Lead · Healthcare</p>
               </div>
               <span>2018 — 2020</span>
             </div>

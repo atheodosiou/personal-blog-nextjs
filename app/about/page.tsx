@@ -14,10 +14,11 @@ export const metadata = pageMetadata({
 });
 
 const careerSummaries = [
-  "Frontend architecture, reusable UI systems, and performance engineering for enterprise platforms. Technical guidance, code reviews, and collaboration across frontend and backend teams.",
-  "Frontend development for European Union platforms, including the Customs Risk Management System, with complex data dashboards and shared engineering practices.",
-  "Angular applications for public hospitals in Greece. Reusable components, frontend development processes, and modernization of existing healthcare systems.",
-  "Web application development with JavaScript, Angular, Node.js, Express, and MongoDB.",
+  "Frontend architecture and technical direction for a 7-developer team on a corporate e-banking platform. People Lead for 4 engineers and owner of the bank's shared Angular component library.",
+  "Built a new corporate e-banking platform from the first commit, led Angular upgrades from v17 to v20 and delivered security-critical banking flows with WCAG 2.1 AA accessibility.",
+  "Frontend development for European Union customs and risk-management systems, including CRMS2 and ICS2, with data-heavy dashboards and shared engineering practices.",
+  "Led a team of 3 frontend developers modernising healthcare applications for 20 public hospitals in Greece, from legacy PowerBuilder to Angular.",
+  "Web application development for small-business clients with Angular, Node.js, Express and MongoDB.",
 ];
 const educationSummaries = [
   "MSc in Data and Web Science. Thesis on distributed link prediction in large-scale graphs using Apache Spark and Scala. Grade: 9.3/10.",

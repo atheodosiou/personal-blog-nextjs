@@ -69,8 +69,8 @@ export const identitySchema = {
       jobTitle: siteConfig.role,
       worksFor: {
         "@type": "Organization",
-        name: "ARHS Developments Hellas",
-        url: siteConfig.links.arhsHellas,
+        name: "ARHS Group",
+        url: "https://www.arhs-group.com",
       },
       alumniOf: [
         {
