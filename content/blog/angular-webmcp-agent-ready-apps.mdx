@@ -6,7 +6,8 @@ author: "Anastasios Theodosiou"
 readTime: "12'"
 tags: ["Angular", "Angular 22", "WebMCP", "AI Agents", "Signals", "Signal Forms", "TypeScript", "Frontend Architecture"]
 keywords: ["angular webmcp", "provideExperimentalWebMcpTools", "declareExperimentalWebMcpTool", "provideExperimentalWebMcpForms", "webmcp tutorial", "angular ai agents", "document.modelContext", "navigator.modelContext", "angular 22 new features", "angular signal forms webmcp"]
-published: false
+published: true
+header: "images/articles/angular-webmcp-agent-ready-apps/demo.png"
 ---
 
 > Version note: I wrote this against Angular 22.3 and the WebMCP draft as of November 2026. Every API shown here is experimental, and I will update the post after Angular 22.4 if anything changes.
@@ -186,8 +187,6 @@ export class TodoList {
 ```
 
 Under the hood, Angular passes an `AbortSignal` to `registerTool` and aborts it from the component's `DestroyRef`. The demo has a checkbox that hides the list. Untick it and `set_filter` disappears from `getTools()`; tick it and it comes back.
-
-{/* TODO: GIF of set_filter disappearing */}
 
 That suggests declaring tools per route or per feature, so the agent sees what the user sees and the tool list stays short. It is the same modular approach I described in [Building Scalable and Maintainable Front-End Applications](/blog/front-end-architecture), with an agent as one more consumer.
 
