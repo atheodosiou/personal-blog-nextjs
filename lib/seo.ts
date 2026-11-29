@@ -41,6 +41,8 @@ export function pageMetadata({
         {
           url: image ? absoluteUrl(image) : defaultImage,
           alt: imageAlt ?? `${siteConfig.name} — ${siteConfig.role}`,
+          // Dimensions of app/opengraph-image.png, so previews render on first share.
+          ...(image ? {} : { width: 1200, height: 630 }),
         },
       ],
     },

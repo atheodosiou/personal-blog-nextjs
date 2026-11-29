@@ -80,7 +80,7 @@ export function SiteFooter() {
       </nav>
       <div className="shell footer-bottom">
         <Link href="/">Anastasios Theodosiou</Link>
-        <span>Full-stack engineering · Thessaloniki, Greece</span>
+        <span>Frontend engineering · Thessaloniki, Greece</span>
         <Link href="#top">Back to top ↑</Link>
       </div>
     </footer>

@@ -9,7 +9,7 @@ import portrait from "@/public/images/profile.jpg";
 export const metadata = pageMetadata({
   title: "About | Anastasios Theodosiou",
   description:
-    "Full-stack software engineer based in Thessaloniki, building JavaScript and TypeScript applications with a specialization in Angular.",
+    "Senior Frontend Engineer in Thessaloniki, specializing in Angular, with full-stack experience in Node.js, NestJS and PostgreSQL.",
   path: "/about",
 });
 
@@ -67,8 +67,8 @@ export default function AboutPage() {
       <header className="page-intro">
         <h1>About the engineer.</h1>
         <p>
-          Frontend and backend engineering with JavaScript and TypeScript, with
-          a specialization in Angular.
+          Frontend engineering with Angular and TypeScript, backed by
+          full-stack experience.
         </p>
       </header>
       <div className="about-lead">
@@ -88,8 +88,8 @@ export default function AboutPage() {
         </div>
         <div className="about-story" data-reveal>
           <p>
-            I&apos;m a software engineer working across frontend and backend
-            development with JavaScript and TypeScript. My experience spans
+            I&apos;m a Senior Frontend Engineer, and I also work across the
+            backend with JavaScript and TypeScript. My experience spans
             enterprise applications in banking, the public sector, and
             healthcare, alongside products and developer tools I build
             independently.

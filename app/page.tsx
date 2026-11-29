@@ -32,7 +32,7 @@ const supportingImageSizes = [
 ].join(", ");
 
 export const metadata = pageMetadata({
-  title: `${siteConfig.name} | Full-stack Engineer & Angular Specialist`,
+  title: `${siteConfig.name} | Senior Frontend Engineer, Angular & TypeScript`,
   description: siteConfig.description,
   path: "/",
 });
@@ -46,16 +46,16 @@ export default function Home() {
     <>
       <section className="hero shell" aria-labelledby="hero-title">
         <h1 id="hero-title" className="hero-title">
-          <span>Full-stack software</span>
+          <span>Senior frontend</span>
           <span>engineer.</span>
         </h1>
         <div className="hero-bottom">
           <div className="hero-intro">
             <p>
               I&apos;m Anastasios Theodosiou. I build web applications with
-              JavaScript and TypeScript, from frontend architecture and user
-              interfaces to backend services, databases, and production
-              deployment. My main specialization is Angular.
+              Angular and TypeScript, from frontend architecture and user
+              interfaces to the backend services, databases and deployment
+              behind them. Angular is my main specialization.
             </p>
             <p className="hero-location">Based in Thessaloniki, Greece.</p>
           </div>

@@ -32,7 +32,7 @@ export async function generateMetadata({
       title: `${label} | Anastasios Theodosiou`,
       description:
         guide?.introduction ??
-        `Practical articles on ${label} by Anastasios Theodosiou, a full-stack software engineer specializing in Angular.`,
+        `Practical articles on ${label} by Anastasios Theodosiou, a Senior Frontend Engineer specializing in Angular.`,
       path: `/tags/${tagSlug}`,
     }),
     robots: { index: Boolean(guide), follow: true },

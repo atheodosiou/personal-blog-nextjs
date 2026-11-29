@@ -2,10 +2,10 @@ import type { TimelineItem } from "@/components/work-timeline";
 
 export const siteConfig = {
   name: "Anastasios Theodosiou",
-  role: "Full-stack Software Engineer",
+  role: "Senior Frontend Engineer",
   url: "https://anastasios.theodosiou.me",
   description:
-    "Anastasios Theodosiou is a full-stack software engineer in Thessaloniki, Greece, building JavaScript and TypeScript applications with a specialization in Angular.",
+    "Anastasios Theodosiou is a Senior Frontend Engineer in Thessaloniki, Greece, specializing in Angular and building full-stack products with TypeScript, Node.js and NestJS.",
   author: "Anastasios Theodosiou",
   email: "anastasios.theodosiou@gmail.com",
   links: {
