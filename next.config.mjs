@@ -4,7 +4,18 @@ import { ClientBundleAnalysisPlugin } from "./scripts/client-bundle-analysis.mjs
 const nextConfig = {
   distDir: process.env.NEXT_BUILD_DIR || ".next",
   async redirects() {
-    return [{ source: "/assets/sitemap.xml", destination: "/sitemap.xml", permanent: true }];
+    return [
+      { source: "/assets/sitemap.xml", destination: "/sitemap.xml", permanent: true },
+      // Earlier résumé URLs stay valid for links shared before the rename.
+      ...[
+        "/Anastasios_Theodosiou_Senior_Frontend_Engineer_2025.pdf",
+        "/Anastasios_Theodosiou_Senior_Frontend_Engineer_2025.old.pdf",
+      ].map((source) => ({
+        source,
+        destination: "/Anastasios_Theodosiou_Senior_Frontend_Engineer_CV.pdf",
+        permanent: true,
+      })),
+    ];
   },
   // othor next config here...
   webpack: (config, { isServer }) => {

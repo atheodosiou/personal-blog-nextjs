@@ -15,7 +15,7 @@ export const siteConfig = {
     arhsHellas: "https://www.arhs-group.com/entities/developments-hellas",
     devto: "https://dev.to/atheodosiou",
     personalSite: "https://anastasios.theodosiou.me",
-    resume: "/Anastasios_Theodosiou_Senior_Frontend_Engineer_2025.pdf",
+    resume: "/Anastasios_Theodosiou_Senior_Frontend_Engineer_CV.pdf",
     buymeacoffee: "https://buymeacoffee.com/atheodosiou",
   },
   placeOfBirth:
