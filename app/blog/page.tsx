@@ -9,7 +9,8 @@ import { siteConfig } from "@/config/site";
 import { getAllTags, sortTagsByCount } from "@/lib/utils";
 import type { Metadata } from "next";
 import { getBlogPagination } from "@/lib/blog";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { absoluteUrl, breadcrumbSchema, pageMetadata, personId, websiteId } from "@/lib/seo";
 
 export async function generateMetadata({
   searchParams,
@@ -32,11 +33,38 @@ export default async function BlogPage({
   searchParams: Promise<{ page?: string | string[] }>;
 }) {
   const { page } = await searchParams;
-  const { totalPages, displayPosts } = getBlogPagination(page);
+  const { totalPages, displayPosts, path } = getBlogPagination(page);
   const tags = getAllTags(posts);
   const topics = sortTagsByCount(tags).slice(0, 6);
   return (
     <div className="shell">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Blog",
+          "@id": absoluteUrl("/blog#blog"),
+          url: absoluteUrl(path),
+          name: `Writing | ${siteConfig.name}`,
+          inLanguage: "en",
+          isPartOf: { "@id": websiteId },
+          author: { "@id": personId },
+          publisher: { "@id": personId },
+          blogPost: displayPosts.map((post) => ({
+            "@type": "BlogPosting",
+            "@id": absoluteUrl(`/blog/${post.slugAsParams}#article`),
+            url: absoluteUrl(`/blog/${post.slugAsParams}`),
+            headline: post.title.replace(/`/g, ""),
+            datePublished: post.date,
+            dateModified: post.updated ?? post.date,
+          })),
+        }}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Writing", path: "/blog" },
+        ])}
+      />
       <header className="page-intro">
         <h1>Writing</h1>
         <p>
