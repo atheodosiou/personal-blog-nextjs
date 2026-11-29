@@ -60,7 +60,9 @@ async function fixture(scenario, operation) {
 const fs=require('fs'),path=require('path');
 const [tool,...args]=process.argv.slice(2);
 const file=process.env.FIXTURE_STATE, s=JSON.parse(fs.readFileSync(file));
-const save=()=>fs.writeFileSync(file,JSON.stringify(s));
+// The preview mock runs in the background while other mocks run; write to a
+// temporary file and rename so a concurrent reader never sees a torn file.
+const save=()=>{const tmp=file+'.'+process.pid+'.tmp';fs.writeFileSync(tmp,JSON.stringify(s));fs.renameSync(tmp,file)};
 const exit=(code=0)=>{save();process.exit(code)};
 s.trace.push([tool,...args]);
 if(tool==='id'){console.log('0');exit()}
