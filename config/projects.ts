@@ -1,6 +1,66 @@
 export const projects = [
   {
+    slug: "technical-author",
+    updated: "2026-12-01",
+    name: "Technical Author",
+    title: "Technical Author: evidence-based technical writing",
+    description:
+      "Anastasios Theodosiou's MIT-licensed Agent Skill for technical writing, author voice, evidence review and publication readiness. Early beta 0.7.2, with testing limitations disclosed.",
+    intro:
+      "An agent-agnostic skill for technical writing in your own voice, with evidence and code review kept explicit. Early beta 0.7.2.",
+    image: "/images/projects/technical-author-social.png",
+    imageAlt:
+      "Technical Author: Your voice. Verified evidence. Better technical writing, beside an annotated example draft",
+    imageWidth: 1280,
+    imageHeight: 640,
+    detailImage: "/images/projects/technical-author-landing.webp",
+    detailWidth: 1425,
+    detailHeight: 990,
+    detailAlt:
+      "Technical Author website showing its tagline, annotated draft, installation link and early-beta notice",
+    detailCaption:
+      "The live project website introduces the skill, its documentation and the limits of the 0.7.2 beta.",
+    stack: "Agent Skills · Markdown · Editorial workflows · MIT · Early beta 0.7.2",
+    repository: "https://github.com/atheodosiou/technical-author-skill",
+    links: [
+      { label: "Visit website", href: "https://atheodosiou.github.io/technical-author-skill/" },
+      { label: "GitHub", href: "https://github.com/atheodosiou/technical-author-skill" },
+      { label: "Beta release", href: "https://github.com/atheodosiou/technical-author-skill/releases/tag/v0.7.2" },
+    ],
+    problem:
+      "A fluent technical draft can still lose the author's qualifications, cite a source that does not support its claim or describe an unexecuted example as tested. Technical Author makes those review questions part of the writing workflow rather than leaving them implicit.",
+    contribution:
+      "I created the canonical technical-author skill, its references and templates, editorial output contracts and optional validation tools. The repository also contains release packaging, evaluation fixtures and a separate Astro documentation website.",
+    decisions: [
+      {
+        title: "The host supplies the tools",
+        text: "SKILL.md routes requests to the references they need. The host agent supplies research, file access and execution capabilities. The core is Markdown instructions; Python 3.10+ is needed only for optional validation tools, and the Astro website is separate from the distributed skill.",
+      },
+      {
+        title: "Voice and evidence stay distinct",
+        text: "Authorized writing samples guide voice, with approval required before saving or changing a private author profile. An evidence ledger records claim status, while code records distinguish executed checks from static-only review. These are instructions to the host, not guarantees of correct output.",
+      },
+      {
+        title: "Readiness leaves a decision",
+        text: "Thirteen modes cover ideas, research, drafting, revision and review. A narrow edit stays narrow. Full writing produces the article and separate review records; ready-for-author-review leaves the publication decision with the author. The skill does not publish automatically.",
+      },
+    ],
+    delivery:
+      "The MIT-licensed 0.7.2 GitHub pre-release provides standalone and plugin ZIPs with SHA256SUMS. The documented skills.sh command installs from the repository rather than the checksummed release. GitHub Actions runs validation and deploys the separate documentation site to GitHub Pages.",
+    result:
+      "This is an early beta. Claude Code has preliminary manual testing; Codex and Cursor have documented installation paths but remain untested in the project's validation record. Formal UAT and cross-agent compatibility remain incomplete. The Real Author Pilot closed as Completed with findings, without establishing a general benchmark or an accuracy guarantee.",
+    article: {
+      href: "/blog/technical-author-evidence-based-technical-writing",
+      label: "Read the story behind Technical Author",
+    },
+    topics: [
+      { href: "/tags/technical-writing", label: "Technical Writing" },
+      { href: "/tags/ai-agents", label: "AI Agents" },
+    ],
+  },
+  {
     slug: "study-workspace",
+    updated: "2026-11-01",
     name: "Study Workspace",
     title: "Study Workspace: full-stack case study",
     description:
@@ -66,6 +126,7 @@ export const projects = [
   },
   {
     slug: "xlf-sync",
+    updated: "2026-11-01",
     name: "xlf-sync",
     title: "xlf-sync: Angular i18n CLI",
     description:

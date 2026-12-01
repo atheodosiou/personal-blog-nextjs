@@ -18,16 +18,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     // Actual profile revision date, rather than a new timestamp on every build.
-    { url: absoluteUrl(), lastModified: "2026-11-01" },
+    { url: absoluteUrl(), lastModified: "2026-12-01" },
     { url: absoluteUrl("/about"), lastModified: "2026-11-01" },
     { url: absoluteUrl("/privacy"), lastModified: "2026-11-01" },
     { url: absoluteUrl("/cookies"), lastModified: "2026-11-01" },
     { url: absoluteUrl("/blog"), lastModified: latestArticleUpdate },
     { url: absoluteUrl("/tags"), lastModified: "2026-11-01" },
-    { url: absoluteUrl("/projects"), lastModified: "2026-11-01" },
+    { url: absoluteUrl("/projects"), lastModified: "2026-12-01" },
     ...projects.map((project) => ({
       url: absoluteUrl(`/projects/${project.slug}`),
-      lastModified: "2026-11-01",
+      lastModified: project.updated,
     })),
     ...Array.from({ length: totalPages - 1 }, (_, index) => ({
       url: absoluteUrl(`/blog?page=${index + 2}`),

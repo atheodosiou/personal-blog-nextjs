@@ -1,0 +1,127 @@
+---
+title: "Technical Author: Evidence-Based Technical Writing in Your Own Voice"
+description: "Why I built Technical Author, an open-source Agent Skill for drafting in your voice, checking sources and code, and keeping publication decisions with the author. Early beta 0.7.2."
+date: 2026-12-01
+author: "Anastasios Theodosiou"
+readTime: "8'"
+tags: ["Technical Writing", "AI Agents", "Open Source", "Developer Tools"]
+keywords: ["Technical Author", "technical-author skill", "evidence-based technical writing", "Agent Skills", "author voice", "technical article fact-checking"]
+published: true
+header: "images/projects/technical-author-social.png"
+---
+
+![Technical Author: Your voice. Verified evidence. Better technical writing, with an annotated draft beside the title](/images/projects/technical-author-social.png)
+
+A technical article has to do more than read well. The source needs to support the claim. The code needs to work under the conditions you describe. And the explanation should still sound like the person whose name is at the top.
+
+That is the problem I built [Technical Author](https://atheodosiou.github.io/technical-author-skill/) around. It is an open-source Agent Skill for engineers, tech leads, architects and developer advocates who want help with technical writing while keeping the reasoning and the final decision visible.
+
+The tagline is **Your voice. Verified evidence. Better technical writing.** It describes the intended workflow, not a guarantee that every generated sentence is correct.
+
+> Status as of December 1, 2026: Technical Author is **early beta 0.7.2**, published as a [GitHub pre-release](https://github.com/atheodosiou/technical-author-skill/releases/tag/v0.7.2). Claude Code has had preliminary manual testing. Codex and Cursor have documented installation paths, but the project's validation record does not establish runtime testing for either. Formal acceptance testing and cross-agent compatibility remain incomplete.
+
+## The small words matter
+
+Take this sentence:
+
+> This pattern may reduce allocations in some workloads.
+
+Remove “may” and “in some workloads” and you have made a different technical claim. A more confident sentence is not necessarily a better explanation.
+
+Technical Author's writing and humanization instructions focus on preserving those conditions, technical terminology and the author's position. Humanization here means removing generic filler and making the explanation natural. It does not mean inventing experience or trying to evade an AI detector.
+
+Voice comes from writing samples the author supplies or explicitly authorizes. The skill can propose a private author profile, covering things like rhythm, vocabulary and how the author builds an argument. Saving or changing that profile requires approval. Samples, profiles and drafts belong outside the public repository and the installed skill.
+
+Those are instructions to the host agent. You still need to review what it does and consider the host's own data-handling settings. A Markdown rule is not a technical privacy boundary.
+
+## A skill the host agent runs
+
+The core is an organized set of Markdown instructions, references and templates in the [Agent Skills format](https://github.com/atheodosiou/technical-author-skill/blob/v0.7.2/docs/ARCHITECTURE.md). It is designed to be agent-agnostic: the host reads the instructions and uses whatever research, filesystem and execution tools it actually has.
+
+That distinction matters. Loading the skill does not give an agent internet access or a terminal. If a necessary source or execution tool is unavailable, the workflow calls for a verification gap instead of a confident substitute.
+
+The repository separates the pieces:
+
+```text
+skills/technical-author/   SKILL.md, references and templates
+tools/, tests/, evals/     Optional validation tools and evaluation fixtures
+docs/                     Architecture, installation, testing and roadmap
+site/                     Separate Astro website and documentation
+```
+
+`SKILL.md` routes a request to the relevant references rather than requiring the entire library for every task. Python 3.10+ is for the optional validation tools. The Astro website is not included in the distributed skill.
+
+There are [13 modes](https://atheodosiou.github.io/technical-author-skill/docs/modes/): `calibrate`, `brainstorm`, `research`, `outline`, `write`, `rewrite`, `humanize`, `fact-check`, `code-review`, `review`, `publish-ready`, `repurpose` and `update-article`.
+
+The mode sets the scope. Asking for an outline should return an outline. Asking for a sentence edit should not turn into a full research project. Full article creation has a larger contract: the article plus separate verification and editorial records.
+
+## Try one sentence first
+
+After installing, start a fresh agent session, confirm it discovers the skill, and try a deliberately small request:
+
+```text
+Use the technical-author skill in humanize mode.
+Edit only this sentence:
+"This pattern may reduce allocations in some workloads."
+Preserve uncertainty and technical meaning.
+```
+
+The intended response is a concise edit, if one is needed, with the qualifications intact. Leaving the sentence alone can be a reasonable outcome. A new performance number or an invented anecdote would be a failure.
+
+For a larger task, suppose you have a draft about an Angular autosave implementation. You can ask for `code-review` of the examples, specifying the Angular and RxJS versions, the expected ordering of saves, and whether execution is authorized. The useful questions include what happens when the component is destroyed or recreated while a save is in flight.
+
+That is a review scenario, not an execution result from this article. The report should tell you what was inspected, what was run and what remains uncertain. If you then ask for `publish-ready`, it should assess the final draft against that evidence. It should not quietly treat the initial review as approval to publish.
+
+## Drafting, verification and readiness are separate jobs
+
+The [verification workflow](https://atheodosiou.github.io/technical-author-skill/docs/verification/) makes three distinctions explicit.
+
+First, a draft is an argument that needs checking. The evidence ledger records material claims as `verified`, `partially-verified`, `unverified`, `contradicted` or `opinion`. A source link alone is not enough: the relevant passage has to support the particular wording, version and conditions. An opinion can remain an opinion while its factual premises are checked separately.
+
+Second, code inspection is different from execution. Code records distinguish `executed` from `static-only`, and can record `not-checked` when no check was performed. Execution status is separate from the result. A test that ran and failed is still executed; reading a snippet and finding no obvious issue is not a passing test.
+
+Third, publication readiness is a decision about the final revision. The gate uses these labels:
+
+| Status | Meaning |
+| --- | --- |
+| `draft` | Writing or review is incomplete. |
+| `conditional` | Material uncertainty, required checks or significant issues remain. |
+| `blocked` | An unresolved critical finding prevents readiness. |
+| `ready-for-author-review` | Required material checks are complete; the author still decides. |
+
+The full workflow includes research, drafting, claim checks, code validation where applicable, counterargument review and a voice edit. Changed claims and code are checked again before the final editorial gate. The article and review records stay separate, so readers get the explanation and the author gets the evidence needed to assess it.
+
+You can see the shape of those records in the [example output](https://atheodosiou.github.io/technical-author-skill/docs/example-output/). That example is explicitly illustrative and uses fictional sources; it is not a recorded successful agent run.
+
+## What the beta actually establishes
+
+The [Real Author Pilot](https://github.com/atheodosiou/technical-author-skill/blob/v0.7.2/docs/PILOT-RESULTS.md) closed as **Completed with findings**. It compared three versions of one article: without the skill, with the skill, and with the skill plus an author profile. I preferred the personalized version in that experiment.
+
+That is useful qualitative feedback from one pilot. It does not establish a general benchmark, a percentage of voice matching or a guaranteed improvement for another author. The pilot summary also records incomplete controls and findings, including a code example whose publication gate remained `conditional`. Raw execution logs were not independently inspected for that closeout.
+
+The [validation status](https://github.com/atheodosiou/technical-author-skill/blob/main/docs/VALIDATION-STATUS.md) distinguishes deterministic structural checks and unit tests from behavioral acceptance. Passing packaging checks does not show that an agent follows the instructions consistently. Preliminary Claude Code use does not certify every advertised host.
+
+There is a simpler alternative for a one-off edit: write a clear prompt and review the result yourself. Technical Author offers a reusable structure when you want those review steps and records made explicit. It still adds review work, and its own output can contain mistakes. It does not replace subject expertise or promise zero hallucinations.
+
+## Install it and keep the first task small
+
+The [documented skills.sh command](https://atheodosiou.github.io/technical-author-skill/docs/installation/) is:
+
+```bash
+npx skills add https://github.com/atheodosiou/technical-author-skill --skill technical-author
+```
+
+This needs Node.js for `npx` and installs from the repository. It is **not pinned to the checksummed 0.7.2 release**. For that exact release, use the standalone skill ZIP or plugin ZIP and verify the download against `SHA256SUMS` on the [release page](https://github.com/atheodosiou/technical-author-skill/releases/tag/v0.7.2). Choose one installation method per scope to avoid duplicate discovery.
+
+For Claude Code, the repository's own plugin catalog documents this tag-pinned route:
+
+```text
+/plugin marketplace add atheodosiou/technical-author-skill#v0.7.2
+/plugin install technical-author@technical-author-marketplace
+```
+
+These are documented installation instructions, not commands I executed for this article. The catalog belongs to this repository. It is separate from the Claude Directory submission, which is recorded as **in review**, not accepted. The project is also [listed on skills.sh](https://www.skills.sh/atheodosiou/technical-author-skill/technical-author).
+
+Start with the sentence example, then a short draft whose technical claims you can check yourself. Review the sources, inspect code results and keep private author material outside the installed skill. The [roadmap](https://atheodosiou.github.io/technical-author-skill/docs/roadmap/) describes the remaining acceptance and cross-agent testing work without a stable-release date commitment.
+
+The source is available under MIT on [GitHub](https://github.com/atheodosiou/technical-author-skill). For the engineering decisions, see the [Technical Author project page](/projects/technical-author). If you try the beta and find a reproducible problem, [open an issue](https://github.com/atheodosiou/technical-author-skill/issues) with your skill version, host and model, a minimal synthetic prompt, and expected versus actual behavior. Keep private writing samples and profiles out of the report.
