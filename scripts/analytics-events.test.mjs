@@ -38,3 +38,21 @@ test("project classification accepts exact destinations and omits arbitrary URL 
     assert.equal(classify(href), null, href);
   }
 });
+
+test("Technical Author destinations are classified without private URL data", () => {
+  for (const [url, destination] of [
+    ["/projects/technical-author?email=private#draft", "case_study"],
+    ["https://atheodosiou.github.io/technical-author-skill/?token=private", "docs"],
+    ["https://github.com/atheodosiou/technical-author-skill", "source"],
+    ["https://github.com/atheodosiou/technical-author-skill/releases/tag/v0.7.2", "release"],
+    ["https://www.skills.sh/atheodosiou/technical-author-skill/technical-author", "package"],
+  ]) {
+    assert.deepEqual(classify(url), {
+      name: "project_click", parameters: { project_id: "technical-author", destination },
+    });
+  }
+  for (const url of [
+    "/projects/technical-author-other", "https://github.com/atheodosiou/technical-author-skill-other",
+    "https://atheodosiou.github.io.evil.example/technical-author-skill/",
+  ]) assert.equal(classify(url), null, url);
+});

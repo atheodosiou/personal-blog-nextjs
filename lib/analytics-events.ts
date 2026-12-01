@@ -17,6 +17,10 @@ const projectDestinations: Record<string, [string, string]> = {
   "capmentor.com/": ["capmentor", "demo"],
   "github.com/atheodosiou/capmentor.com": ["capmentor", "source"],
   "seaskills.org/": ["seaskills", "demo"],
+  "atheodosiou.github.io/technical-author-skill": ["technical-author", "docs"],
+  "github.com/atheodosiou/technical-author-skill": ["technical-author", "source"],
+  "github.com/atheodosiou/technical-author-skill/releases/tag/v0.7.2": ["technical-author", "release"],
+  "skills.sh/atheodosiou/technical-author-skill/technical-author": ["technical-author", "package"],
 };
 
 // Classify only authored destinations. Never send email addresses, phone numbers,
@@ -48,7 +52,7 @@ export function getPortfolioEvent(
   }
   const path = url.pathname.replace(/\/$/, "") || "/";
   if (url.origin === new URL(origin).origin) {
-    const project = path.match(/^\/projects\/(study-workspace|xlf-sync)$/)?.[1];
+    const project = path.match(/^\/projects\/(study-workspace|xlf-sync|technical-author)$/)?.[1];
     return project
       ? {
           name: "project_click",

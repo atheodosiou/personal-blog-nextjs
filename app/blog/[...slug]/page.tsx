@@ -10,6 +10,8 @@ import GiscusComments from "@/components/giscus-comments";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { JsonLd } from "@/components/json-ld";
+import { ArticleShare } from "@/components/article-share";
+import { ArticleEngagement } from "@/components/article-engagement";
 import { absoluteUrl, breadcrumbSchema, pageMetadata, personId, websiteId } from "@/lib/seo";
 
 export const generateStaticParams = () =>
@@ -74,6 +76,7 @@ export default async function PostPage({ params }: PostPageProps) {
   if (!post || !post.published) notFound();
   return (
     <article>
+      <ArticleEngagement articleSlug={post.slugAsParams} gaId={process.env.GAID} />
       <JsonLd data={{
         "@context": "https://schema.org",
         "@type": "BlogPosting",
@@ -110,16 +113,19 @@ export default async function PostPage({ params }: PostPageProps) {
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             <span>{post.readTime.replace("'", " min")} read</span>
           </div>
-          {post.devTo && (
-            <a
-              href={post.devTo}
-              target="_blank"
-              rel="noreferrer"
-              className="text-link article-external-link"
-            >
-              Read on DEV <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          )}
+          <div className="article-actions">
+            <ArticleShare url={absoluteUrl(`/blog/${post.slugAsParams}`)} title={post.title.replace(/`/g, "")} />
+            {post.devTo && (
+              <a
+                href={post.devTo}
+                target="_blank"
+                rel="noreferrer"
+                className="text-link article-external-link"
+              >
+                Read on DEV <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            )}
+          </div>
         </div>
         <div className="post-tags">
           {post.tags?.slice(0, 3).map((tag) => (
@@ -128,7 +134,7 @@ export default async function PostPage({ params }: PostPageProps) {
         </div>
       </header>
       <div className="article-content">
-        <div className="prose dark:prose-invert max-w-none">
+        <div className="prose dark:prose-invert max-w-none" data-article-body>
           <MDXContent code={post.body} priorityImage={post.header} />
         </div>
         {siteConfig.links.buymeacoffee && (

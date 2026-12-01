@@ -1,4 +1,5 @@
 name: Portfolio checks and deployment
+run-name: ${{ github.event_name == 'workflow_dispatch' && 'Deploy portfolio to production' || 'Validate portfolio - no deployment' }}
 
 on:
   push:
@@ -44,6 +45,23 @@ jobs:
       - run: npm audit --omit=dev
       - name: Report public HTTP reachability
         run: node scripts/report-public-access.mjs
+      - name: Explain validation and publication status
+        if: always()
+        env:
+          VALIDATION_RESULT: ${{ job.status }}
+          RUN_EVENT: ${{ github.event_name }}
+          RELEASE_SHA: ${{ github.sha }}
+          WORKFLOW_URL: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/deploy-portfolio.yml
+        run: |
+          {
+            printf '### Validation: %s\n\nCommit: `%s`\n\n' "$VALIDATION_RESULT" "$RELEASE_SHA"
+            if [[ "$RUN_EVENT" == workflow_dispatch ]]; then
+              printf 'This is a manual release run. Check the separate **Deploy to Contabo** job for the production result. Validation alone does not confirm publication.\n'
+            else
+              printf '**Not deployed by this run.** Push and pull-request runs validate changes only.\n\n'
+              printf 'After merging to master, open [Run workflow](%s), select **master**, and start a new manual run to publish.\n' "$WORKFLOW_URL"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
 
   deploy:
     name: Deploy to Contabo
@@ -89,6 +107,7 @@ jobs:
           if [[ "$DEPLOY_PORT" != 22 ]]; then lookup="[$DEPLOY_HOST]:$DEPLOY_PORT"; fi
           ssh-keygen -F "$lookup" -f "$RUNNER_TEMP/portfolio-ssh/known_hosts" > /dev/null
       - name: Build, preview, switch PM2 and verify origin
+        id: deploy-release
         env:
           RELEASE_SHA: ${{ github.sha }}
         run: |
@@ -103,13 +122,21 @@ jobs:
             -o ConnectTimeout=20 -o ServerAliveInterval=30 \
             -o ServerAliveCountMax=6 \
             "root@$DEPLOY_HOST" "deploy $RELEASE_SHA"
-      - name: Deployment summary
-        if: success()
-        env:
-          RELEASE_SHA: ${{ github.sha }}
-        run: |
-          printf '### Portfolio deployed\n\nCommit: %s\n\n[Open portfolio](https://anastasios.theodosiou.me)\n' \
-            "$RELEASE_SHA" >> "$GITHUB_STEP_SUMMARY"
       - name: Remove runner SSH files
         if: always()
         run: rm -f -- "$RUNNER_TEMP/portfolio-ssh/key" "$RUNNER_TEMP/portfolio-ssh/known_hosts"
+      - name: Explain production deployment result
+        if: always()
+        env:
+          RELEASE_SHA: ${{ github.sha }}
+          DEPLOY_OUTCOME: ${{ steps.deploy-release.outcome }}
+          JOB_RESULT: ${{ job.status }}
+        run: |
+          {
+            printf '### Production deployment\n\nCommit: `%s`\n\nJob status: **%s**\n\n' "$RELEASE_SHA" "$JOB_RESULT"
+            if [[ "$DEPLOY_OUTCOME" == success ]]; then
+              printf '**DEPLOY PASSED:** the server confirmed this commit after preview, PM2 cutover and origin checks.\n\n[Open portfolio](https://anastasios.theodosiou.me)\n'
+            else
+              printf '**Publication is not confirmed.** The release step ended with status `%s`. Inspect the job and server logs before retrying; this summary does not establish whether cutover or rollback occurred.\n' "$DEPLOY_OUTCOME"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

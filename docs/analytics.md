@@ -15,6 +15,7 @@ navigation, keyboard activation and middle clicks without blocking navigation.
 | `file_download` | GA4 Enhanced Measurement | Activation of a file link, including the résumé PDF, not a confirmed completed download |
 | `contact_click` | Application | Activation of this portfolio's email or WhatsApp link |
 | `project_click` | Application | Activation of an allowlisted demo, repository, docs, npm or local case-study link |
+| `article_engaged` | Application | At least 60 seconds of visible-tab time and 75% article-body depth after consent, once per article visit |
 
 Enhanced Measurement owns file downloads. Do not add another manual
 `file_download` handler. An outbound project link can produce the generic `click`
@@ -26,8 +27,21 @@ Business event parameters are fixed labels only:
 
 - `contact_method`: `email` or `whatsapp`.
 - `project_id`: the authored project identifier.
-- `destination`: `demo`, `source`, `api_source`, `docs`, `package` or `case_study`.
+- `destination`: `demo`, `source`, `api_source`, `docs`, `package`, `release` or `case_study`.
 - `link_position`: `header`, `content` or `footer`.
+- `article_slug`: the authored article identifier, only on `article_engaged`.
+
+Technical Author is allowlisted for its local case study, documentation, GitHub
+repository, v0.7.2 release and skills.sh package. Neighboring paths and lookalike
+domains do not match. Release URLs must be explicitly updated when versions change.
+
+Article engagement measures the body rather than comments, support links or the
+footer. The timer pauses while the tab is hidden. Missing, rejected, expired or
+withdrawn consent resets accumulated time and depth; pre-consent activity is not
+replayed. Both thresholds must be met after acceptance. An event is sent once per
+mounted article visit, not once per person, session or lifetime. Visible time does
+not establish attention or completed reading. No sharing-success event is sent:
+opening a social composer or device share dialog does not confirm publication.
 
 `lib/analytics-events.ts` matches exact destinations and discards query strings,
 fragments, contact addresses, phone numbers and arbitrary link text. Register
@@ -69,6 +83,14 @@ an entire ISP. Never put private IP notes or account credentials in this file.
 The owner confirmed they do not have a known stable public IP; no internal-traffic
 exclusion was activated.
 
+On 2026-12-01, the event-scoped **Article slug** dimension (`article_slug`) was
+created and verified. `article_engaged` was not marked as a key event. The custom
+insight **Portfolio - weekly traffic anomaly** was created with weekly evaluation,
+All Users, Total users, and the Has anomaly condition. Email notifications were
+verified enabled for the owner's approved property email. It can flag either
+unusual increases or decreases; it sends an alert on a detected anomaly, not a
+regular weekly report. Sparse traffic can limit useful anomaly detection.
+
 ## Reports and campaign links
 
 Use Traffic acquisition for source/medium and key-event rates, Landing page for
@@ -81,6 +103,12 @@ For links you publish externally, use consistent non-personal UTM values, e.g.
 `?utm_source=linkedin&utm_medium=social&utm_campaign=study_workspace_launch`.
 Use the clean canonical URL when linking between portfolio pages. Do not add UTM
 parameters to internal navigation or put names/email addresses in campaigns.
+
+The article Share menu generates `utm_source=linkedin`, `x` or `reddit`, with
+`utm_medium=social&utm_campaign=article_share`. Copy link and native device
+sharing use the clean canonical URL. Social links open the provider's composer;
+there are no embedded social SDKs. Compare these fixed values in Traffic
+acquisition and filter Events by `article_engaged` / Article slug for article interest.
 
 Inspect Realtime after acceptance and use DebugView with an explicitly enabled
 debug session for event verification. Normal reports and new custom dimensions

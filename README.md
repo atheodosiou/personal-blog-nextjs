@@ -150,7 +150,7 @@ scripts/deploy/         Server installer, orchestration, and PM2 helpers
 | `npm run start -- --port 3000` | Serve an existing build locally |
 | `npm run lint` | Run ESLint |
 | `npm run test:consent` | Consent persistence, expiry, and invalid records |
-| `npm run test:analytics` | Event classification and exclusion of private payloads |
+| `npm run test:analytics` | Event classification, consent-gated article engagement, and social campaign links |
 | `npm run test:deploy` | Deployment, stale-commit rejection, rollback, SSH restrictions, and HTTP diagnostics |
 | `npm audit --omit=dev` | Audit production dependencies |
 
@@ -171,6 +171,8 @@ Deployment tests use Bash. On Windows they expect Git Bash at `C:/Program Files/
 **`master` is both the default branch and the production release branch.** The `rebranding-2026` redesign has been merged into it. Use feature branches and pull requests targeting `master` for subsequent changes.
 
 The workflow is [`Portfolio checks and deployment`](.github/workflows/deploy-portfolio.yml).
+
+Run titles distinguish **Validate portfolio - no deployment** from **Deploy portfolio to production**. Each validation summary states whether the run can publish, with a link to start a new manual release. The deployment summary reports the release-step outcome and commit even after a failure; only a successful server release confirms publication.
 
 | Event | Branch | Validate portfolio | Deploy to Contabo |
 | --- | --- | --- | --- |

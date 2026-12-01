@@ -1037,6 +1037,60 @@
   font-size: var(--type-small);
   white-space: nowrap;
 }
+.article-actions,
+.article-share {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.article-actions {
+  margin-inline-start: auto;
+}
+.article-share {
+  position: relative;
+  font-size: var(--type-small);
+}
+.article-share .text-link {
+  min-height: 44px;
+}
+.share-disclosure {
+  position: relative;
+}
+.share-disclosure summary {
+  cursor: pointer;
+  list-style: none;
+}
+.share-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+.share-options {
+  position: absolute;
+  z-index: 20;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 180px;
+  padding: 8px;
+  background: hsl(var(--surface));
+}
+.share-options a,
+.share-options button {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+}
+.share-options a:hover,
+.share-options button:hover {
+  background: hsl(var(--accent));
+}
+.share-copy-fallback {
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  color: hsl(var(--foreground));
+  background: hsl(var(--surface));
+}
 .article-header .post-tags {
   margin-top: 18px;
 }

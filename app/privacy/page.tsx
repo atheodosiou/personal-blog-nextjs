@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <PolicyLayout title="Privacy policy" intro="How information is handled when you visit or get in touch.">
+    <PolicyLayout title="Privacy policy" intro="How information is handled when you visit or get in touch." updated="2026-12-01">
       <section>
         <h2>Who is responsible</h2>
         <p>This portfolio at <a href={siteConfig.url}>anastasios.theodosiou.me</a> is operated by {siteConfig.name}, based in Thessaloniki, Greece, who is responsible for its processing of personal data. For privacy questions or requests, email <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.</p>
@@ -25,6 +25,7 @@ export default function PrivacyPage() {
       </section>
       <section>
         <h2>Optional audience measurement</h2>
+        <p>Consenting visitors can also generate an article-engagement event after at least 60 seconds with the article tab visible and reaching 75% of the article body. Hidden-tab time and activity before acceptance are excluded. The event contains the article&apos;s authored identifier, without visitor-provided URL parameters. This is a reading-interest signal, not confirmation that the article was read.</p>
         <p>With your consent, Google Analytics 4 helps me understand which pages are useful and how visitors navigate the site. Measurements can include pages visited, scrolling, outbound link clicks, résumé file-link clicks, contact-button clicks, project-link clicks, session information, browser/device details, approximate location and cookie-based identifiers. Contact and project events use fixed labels; they do not contain your messages, email address or phone number. A contact click indicates interest, rather than confirming that a message was sent. Google receives connection information when its service is contacted.</p>
         <p>The legal basis is your consent. Google&apos;s tag is blocked until acceptance, with advertising consent denied and Google signals and ad personalization disabled in the tag configuration. You can withdraw through <CookieSettingsButton /> without losing access to the site. Withdrawal stops future collection; it does not affect the lawfulness of earlier processing.</p>
         <p>The Analytics property retains event data for 2 months and user data for 14 months. The user-data retention period resets when the user has new activity. Google deletes applicable data through its scheduled deletion process. Standard aggregated reports are not covered by these retention settings and can remain longer. These periods are separate from this site&apos;s 180-day analytics cookie lifetime. Contact me for information about the configuration or a deletion request.</p>
@@ -37,6 +38,7 @@ export default function PrivacyPage() {
       </section>
       <section>
         <h2>Comments and linked content</h2>
+        <p>Article sharing uses ordinary links to LinkedIn, X and Reddit; their sharing pages are contacted only when you choose a link. Those links include fixed campaign labels to identify social referrals. Copy link and device sharing use the clean article URL. No social sharing SDK is embedded.</p>
         <p>Giscus/GitHub comments load when you choose Load comments. Loading the service shares connection data with those providers. If you post a comment or reaction, the profile details and content you submit can be public on GitHub and in the embedded discussion. Signing in is optional for reading comments.</p>
         <p>Review <a href="https://github.com/giscus/giscus/blob/main/PRIVACY-POLICY.md">Giscus&apos;s Privacy Policy</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub&apos;s Privacy Statement</a>. Manage or delete your comments through GitHub, or contact me for help. Articles may also include externally hosted images; requesting those images exposes connection data to their hosting providers.</p>
         <p>Links to other products and social profiles take you to separate services with their own policies. This policy covers this portfolio, rather than every linked product.</p>

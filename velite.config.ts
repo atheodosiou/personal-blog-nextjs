@@ -51,7 +51,7 @@ export default defineConfig({
           behavior: "wrap",
           properties: {
             className: ["subheading-anchor"],
-            ariaLabel: "Link to section",
+            // The visible heading text is also the link's accessible name.
           },
         },
       ],
