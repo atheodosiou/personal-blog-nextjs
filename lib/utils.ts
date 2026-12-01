@@ -63,6 +63,7 @@ export function getTagLabel(tag: string) {
 
 export function getDisplayTitle(postSlug: string, fallback: string) {
   const titles: Record<string, string> = {
+    "technical-author-evidence-based-technical-writing": "Technical Author",
     "building-study-workspace-certification-practice-app":
       "Building Study Workspace",
     "the-missing-piece-in-angular-i18n": "The missing piece in Angular i18n",

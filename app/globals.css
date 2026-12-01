@@ -458,6 +458,10 @@
   object-fit: contain;
   object-position: center;
 }
+.project-visual .technical-author-image {
+  aspect-ratio: 2 / 1;
+  object-fit: contain;
+}
 .availo-visual .project-image {
   aspect-ratio: auto;
   object-fit: contain;

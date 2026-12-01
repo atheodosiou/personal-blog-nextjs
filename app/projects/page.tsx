@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/json-ld";
 export const metadata = pageMetadata({
   title: "Software engineering projects | Anastasios Theodosiou",
   description:
-    "Explore Study Workspace and xlf-sync: full-stack application architecture, Angular developer tooling, backend decisions and production delivery by Anastasios Theodosiou.",
+    "Explore Technical Author, Study Workspace and xlf-sync: agent skills, full-stack application architecture and Angular developer tooling by Anastasios Theodosiou.",
   path: "/projects",
 });
 
@@ -36,7 +36,7 @@ export default function ProjectsPage() {
       <header className="page-intro projects-intro">
         <h1>Software projects.</h1>
         <p>
-          The problems, implementation choices and delivery behind two of my
+          The problems, implementation choices and delivery behind my
           projects.
         </p>
       </header>
