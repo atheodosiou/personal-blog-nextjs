@@ -158,6 +158,69 @@ export default function Home() {
         </article>
 
         <article className="featured-project">
+          <Link
+            href="/projects/technical-author"
+            className="project-visual"
+            data-reveal
+            aria-label="Explore Technical Author case study"
+          >
+            <Image
+              src={technicalAuthor}
+              alt="Technical Author, an Agent Skill for writing in your voice with explicit evidence and code review"
+              sizes={featuredImageSizes}
+              className="project-image technical-author-image"
+            />
+          </Link>
+          <div className="project-copy" data-reveal>
+            <h3>Technical Author</h3>
+            <p className="project-category">Open-source Agent Skill · Early beta 0.7.2</p>
+            <p className="project-statement">Your voice. Verified evidence.</p>
+            <p>
+              A structured workflow for technical writing, source verification
+              and code review, with the final publication decision kept with
+              the author.
+            </p>
+            <dl className="project-facts">
+              <div>
+                <dt>The approach</dt>
+                <dd>
+                  Thirteen focused modes, authorized writing samples and
+                  separate evidence and editorial records.
+                </dd>
+              </div>
+              <div>
+                <dt>The status</dt>
+                <dd>
+                  MIT licensed. Preliminary Claude Code testing; formal
+                  acceptance and cross-agent validation remain incomplete.
+                </dd>
+              </div>
+            </dl>
+            <div className="project-links">
+              <Link href="/projects/technical-author" className="text-link">
+                Explore the case study <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+              <a
+                href="https://atheodosiou.github.io/technical-author-skill/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link"
+              >
+                Visit website <ArrowUpRight size={18} aria-hidden="true" />
+              </a>
+              <a
+                href="https://github.com/atheodosiou/technical-author-skill"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="quiet-link"
+              >
+                GitHub
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article className="featured-project">
           <a
             href="https://availo.gr"
             target="_blank"
@@ -284,69 +347,6 @@ export default function Home() {
                 className="project-image"
               />
             </a>
-          </div>
-        </article>
-
-        <article className="featured-project">
-          <Link
-            href="/projects/technical-author"
-            className="project-visual"
-            data-reveal
-            aria-label="Explore Technical Author case study"
-          >
-            <Image
-              src={technicalAuthor}
-              alt="Technical Author, an Agent Skill for writing in your voice with explicit evidence and code review"
-              sizes={featuredImageSizes}
-              className="project-image technical-author-image"
-            />
-          </Link>
-          <div className="project-copy" data-reveal>
-            <h3>Technical Author</h3>
-            <p className="project-category">Open-source Agent Skill · Early beta 0.7.2</p>
-            <p className="project-statement">Your voice. Verified evidence.</p>
-            <p>
-              A structured workflow for technical writing, source verification
-              and code review, with the final publication decision kept with
-              the author.
-            </p>
-            <dl className="project-facts">
-              <div>
-                <dt>The approach</dt>
-                <dd>
-                  Thirteen focused modes, authorized writing samples and
-                  separate evidence and editorial records.
-                </dd>
-              </div>
-              <div>
-                <dt>The status</dt>
-                <dd>
-                  MIT licensed. Preliminary Claude Code testing; formal
-                  acceptance and cross-agent validation remain incomplete.
-                </dd>
-              </div>
-            </dl>
-            <div className="project-links">
-              <Link href="/projects/technical-author" className="text-link">
-                Explore the case study <ArrowRight size={18} aria-hidden="true" />
-              </Link>
-              <a
-                href="https://atheodosiou.github.io/technical-author-skill/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link"
-              >
-                Visit website <ArrowUpRight size={18} aria-hidden="true" />
-              </a>
-              <a
-                href="https://github.com/atheodosiou/technical-author-skill"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="quiet-link"
-              >
-                GitHub
-              </a>
-            </div>
           </div>
         </article>
 

@@ -97,23 +97,25 @@ export default async function PostPage({ params }: PostPageProps) {
         { name: "Writing", path: "/blog" },
         { name: getDisplayTitle(post.slug, post.title), path: `/blog/${post.slugAsParams}` },
       ])} />
-      <header className="article-header shell">
+      <header className="article-header">
         <Link href="/blog" className="text-link mb-8">
           <ArrowLeft size={17} aria-hidden="true" />
           All writing
         </Link>
         <h1>{getDisplayTitle(post.slug, post.title)}</h1>
         {post.description && <p>{post.description}</p>}
-        <div className="post-meta">
-          <Link href="/about" rel="author">{post.author ?? siteConfig.author}</Link>
-          <time dateTime={post.date}>{formatDate(post.date)}</time>
-          <span>{post.readTime.replace("'", " min")} read</span>
+        <div className="article-meta-row">
+          <div className="post-meta">
+            <Link href="/about" rel="author">{post.author ?? siteConfig.author}</Link>
+            <time dateTime={post.date}>{formatDate(post.date)}</time>
+            <span>{post.readTime.replace("'", " min")} read</span>
+          </div>
           {post.devTo && (
             <a
               href={post.devTo}
               target="_blank"
               rel="noreferrer"
-              className="text-link"
+              className="text-link article-external-link"
             >
               Read on DEV <ArrowUpRight size={16} aria-hidden="true" />
             </a>
