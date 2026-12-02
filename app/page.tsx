@@ -149,6 +149,7 @@ export default function Home() {
                 sizes={featuredImageSizes}
                 quality={75}
                 className="project-image"
+                style={{ aspectRatio: `${studyWorkspace.width} / ${studyWorkspace.height}` }}
               />
               <span className="image-action" aria-hidden="true">
                 <ArrowUpRight size={24} />

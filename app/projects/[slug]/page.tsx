@@ -15,6 +15,24 @@ import {
 } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
+
+// Match the actual .shell gutters and its 1328px maximum width.
+const caseImageSizes = [
+  "(max-width: 700px) calc(100vw - 40px)",
+  "(max-width: 1100px) calc(100vw - 64px)",
+  "(max-width: 1440px) calc(100vw - 112px)",
+  "1328px",
+].join(", ");
+
+// The related image sits in the wider column of the case-section grid.
+const relatedImageSizes = [
+  "(max-width: 700px) calc(100vw - 40px)",
+  "(max-width: 900px) calc(100vw - 64px)",
+  "(max-width: 1100px) calc((100vw - 128px) * 1.3 / 2.3)",
+  "(max-width: 1440px) calc((100vw - 176px) * 1.3 / 2.3)",
+  "715px",
+].join(", ");
+
 export const generateStaticParams = () =>
   projects.map(({ slug }) => ({ slug }));
 
@@ -92,8 +110,9 @@ export default async function ProjectPage({ params }: Props) {
           alt={project.imageAlt}
           width={project.imageWidth}
           height={project.imageHeight}
-          sizes="(max-width: 700px) 100vw, 92vw"
+          sizes={caseImageSizes}
           preload
+          fetchPriority="high"
         />
         <figcaption>{project.stack}</figcaption>
       </figure>
@@ -131,7 +150,7 @@ export default async function ProjectPage({ params }: Props) {
           alt={project.detailAlt}
           width={project.detailWidth}
           height={project.detailHeight}
-          sizes="(max-width: 700px) 100vw, 92vw"
+          sizes={caseImageSizes}
         />
         <figcaption>{project.detailCaption}</figcaption>
       </figure>
@@ -158,7 +177,7 @@ export default async function ProjectPage({ params }: Props) {
               alt={other.imageAlt}
               width={other.imageWidth}
               height={other.imageHeight}
-              sizes="(max-width: 900px) 100vw, 50vw"
+              sizes={relatedImageSizes}
             />
             <span className="text-link">
               Explore {other.name} <ArrowRight size={18} aria-hidden="true" />
