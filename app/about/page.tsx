@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { JsonLd } from "@/components/json-ld";
 import { absoluteUrl, breadcrumbSchema, pageMetadata, personId, websiteId } from "@/lib/seo";
@@ -7,9 +8,9 @@ import Timeline from "@/components/work-timeline";
 import portrait from "@/public/images/profile.jpg";
 
 export const metadata = pageMetadata({
-  title: "About | Anastasios Theodosiou",
+  title: "Anastasios Theodosiou — Senior Frontend Engineer",
   description:
-    "Senior Frontend Engineer in Thessaloniki, specializing in Angular, with full-stack experience in Node.js, NestJS and PostgreSQL.",
+    "Meet Anastasios Theodosiou, a Senior Frontend Engineer in Thessaloniki specializing in Angular, frontend architecture, shared component libraries and technical leadership.",
   path: "/about",
 });
 
@@ -57,6 +58,7 @@ export default function AboutPage() {
         "@id": absoluteUrl("/about#webpage"),
         url: absoluteUrl("/about"),
         name: `About ${siteConfig.name}`,
+        description: "Professional background, Angular expertise, engineering experience and education of Anastasios Theodosiou.",
         isPartOf: { "@id": websiteId },
         mainEntity: { "@id": personId },
         inLanguage: "en",
@@ -89,17 +91,24 @@ export default function AboutPage() {
         </div>
         <div className="about-story" data-reveal>
           <p>
-            I&apos;m a Senior Frontend Engineer, and I also work across the
-            backend with JavaScript and TypeScript. My experience spans
+            I&apos;m Anastasios Theodosiou, a Senior Frontend Engineer based in
+            Thessaloniki, Greece. I specialize in Angular and TypeScript, with
+            experience in frontend architecture, shared component libraries,
+            accessibility, and performance. My experience spans
             enterprise applications in banking, the public sector, and
             healthcare, alongside products and developer tools I build
             independently.
           </p>
           <p>
-            Angular is my main specialization, with experience in frontend
-            architecture, reactive state management, reusable UI systems,
-            accessibility, and performance. I also work with React, Next.js, and
-            Expo, choosing technologies around the needs of each product.
+            At ARHS Group, I work as a Senior Frontend Engineer and Associate
+            Manager on a corporate e-banking platform. I provide technical
+            direction for a 7-developer team, own the shared Angular component
+            library, and serve as People Lead for 4 engineers.
+          </p>
+          <p>
+            My frontend work includes reactive state management and reusable UI
+            systems. I also work with React, Next.js, and Expo, choosing
+            technologies around the needs of each product.
           </p>
           <p>
             On the backend, I build APIs and application services with Node.js,
@@ -109,8 +118,11 @@ export default function AboutPage() {
           </p>
           <p>
             I take projects through requirements, implementation, testing, and
-            deployment. Products such as Study Workspace and tools like
-            xlf-sync reflect how I approach engineering: understand the problem,
+            deployment. Products such as{" "}
+            <Link href="/projects/study-workspace" className="underline underline-offset-4">Study Workspace</Link>{" "}
+            and tools like{" "}
+            <Link href="/projects/xlf-sync" className="underline underline-offset-4">xlf-sync</Link>{" "}
+            reflect how I approach engineering: understand the problem,
             make clear technical decisions, and build something useful.
           </p>
           <p>

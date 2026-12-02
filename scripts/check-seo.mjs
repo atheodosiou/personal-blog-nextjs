@@ -64,7 +64,11 @@ for (const url of urls) {
     assert.equal(meta(body, "article:published_time"), article.datePublished);
   }
   if (parsed.pathname === "/about") {
-    assert.ok(schema.some((item) => item["@type"] === "ProfilePage"), "About profile schema");
+    const profile = schema.find((item) => item["@type"] === "ProfilePage");
+    const person = schema.find((item) => item["@type"] === "Person");
+    assert.ok(profile?.["@id"] && person?.["@id"], "Profile and author have stable identities");
+    assert.equal(profile?.mainEntity?.["@id"], person?.["@id"], "Profile identifies the shared author identity");
+    assert.equal(person?.mainEntityOfPage?.["@id"], profile?.["@id"], "Author points back to the professional profile");
   }
 }
 
@@ -102,6 +106,12 @@ for (const path of ["/blog/test-article", "/blog/code-blocks", "/blog/not-a-real
 
 const { body: robots } = await read("/robots.txt");
 assert.match(robots, /User-Agent: OAI-SearchBot\s+Allow: \//i);
+const robotGroups = robots.trim().split(/\r?\n\s*\r?\n/);
+const searchRules = robotGroups.find((group) => /User-Agent: OAI-SearchBot\s/i.test(group));
+const trainingRules = robotGroups.find((group) => /User-Agent: GPTBot\s/i.test(group));
+assert.match(searchRules ?? "", /^Disallow: \/api\/$/m, "Search excludes API endpoints");
+assert.match(trainingRules ?? "", /^Disallow: \/$/m, "GPTBot training crawling is blocked");
+assert.doesNotMatch(trainingRules ?? "", /^Allow:/m, "No allow rule overrides GPTBot opt-out");
 assert.match(robots, /Sitemap: https:\/\/anastasios\.theodosiou\.me\/sitemap\.xml/);
 const { response: feedResponse, body: feed } = await read("/feed.xml");
 assert.ok(feedResponse.headers.get("content-type")?.includes("application/rss+xml"));
