@@ -122,7 +122,7 @@ export default async function PostPage({ params }: PostPageProps) {
                 rel="noreferrer"
                 className="text-link article-external-link"
               >
-                Read on DEV <ArrowUpRight size={16} aria-hidden="true" />
+                Read on DEV.to <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             )}
           </div>
