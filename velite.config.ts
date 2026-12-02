@@ -1,12 +1,26 @@
 import { defineConfig, defineCollection, s } from "velite";
 import rehypeSlug from "rehype-slug";
-import rehypePrettyCode from "rehype-pretty-code";
+import rehypePrettyCode, { type Options as PrettyCodeOptions } from "rehype-pretty-code";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 
 const computedFields = <T extends { slug: string }>(data: T) => ({
   ...data,
   slugAsParams: data.slug.split("/").slice(1).join("/"),
 });
+
+const codeHighlighting: PrettyCodeOptions = {
+  theme: "github-dark",
+  transformers: [{
+    name: "readable-code-comments",
+    tokens(lines) {
+      // GitHub Dark's comment gray has only 3.04:1 contrast on #24292e.
+      // Keep the existing syntax palette, with 5.86:1 contrast for comments.
+      for (const line of lines) for (const token of line) {
+        if (token.color?.toLowerCase() === "#6a737d") token.color = "#9AA5B1";
+      }
+    },
+  }],
+};
 
 const posts = defineCollection({
   name: "Post",
@@ -44,7 +58,7 @@ export default defineConfig({
   mdx: {
     rehypePlugins: [
       rehypeSlug,
-      [rehypePrettyCode, { theme: "github-dark" }],
+      [rehypePrettyCode, codeHighlighting],
       [
         rehypeAutolinkHeadings,
         {
