@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { assertStatus, request } from "./lib/http.mjs";
 
 const origin = new URL(process.argv[2] ?? "http://127.0.0.1:3100").origin;
@@ -45,6 +46,23 @@ function checkPage(html, expectedCanonical) {
 
 const { body: sitemap } = await read("/sitemap.xml");
 const urls = xmlValues(sitemap, "loc");
+const sitemapEntries = new Map([...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)]
+  .map(([, entry]) => [xmlValues(entry, "loc")[0], {
+    lastModified: xmlValues(entry, "lastmod")[0],
+    priority: Number(xmlValues(entry, "priority")[0]),
+  }]));
+const sourcePosts = JSON.parse(await readFile(new URL("../.velite/posts.json", import.meta.url), "utf8"));
+const publishedPosts = sourcePosts.filter((post) => post.published);
+const expectedArticleUrls = publishedPosts.map((post) => `${canonicalOrigin}/blog/${post.slugAsParams}`).sort();
+assert.deepEqual(urls.filter((url) => new URL(url).pathname.startsWith("/blog/")).sort(), expectedArticleUrls,
+  "Sitemap includes every published source article, not just the same subset as RSS");
+assert.equal(sitemapEntries.get(`${canonicalOrigin}/blog`)?.priority, 1, "Blog has the highest relative priority hint");
+for (const [url, entry] of sitemapEntries) {
+  assert.ok(Number.isFinite(Date.parse(entry.lastModified)), `${url}: valid lastmod`);
+  assert.ok(entry.priority >= 0 && entry.priority <= 1, `${url}: valid priority`);
+  if (!new URL(url).pathname.startsWith("/blog/")) continue;
+  assert.equal(entry.priority, 1, "Every article inherits the highest relative priority hint");
+}
 assert.ok(urls.length > 4, "Sitemap contains the content");
 assert.equal(new Set(urls).size, urls.length, "No duplicate sitemap URLs");
 const images = new Set();
@@ -62,6 +80,8 @@ for (const url of urls) {
     assert.ok(Number.isFinite(Date.parse(article?.datePublished)), "Valid publication date");
     assert.ok(Date.parse(article.dateModified) >= Date.parse(article.datePublished), "Modification is not before publication");
     assert.equal(meta(body, "article:published_time"), article.datePublished);
+    assert.equal(Date.parse(sitemapEntries.get(url)?.lastModified), Date.parse(article.dateModified),
+      "Sitemap article lastmod agrees with its published modification metadata");
   }
   if (parsed.pathname === "/about") {
     const profile = schema.find((item) => item["@type"] === "ProfilePage");
@@ -113,9 +133,17 @@ assert.match(searchRules ?? "", /^Disallow: \/api\/$/m, "Search excludes API end
 assert.match(trainingRules ?? "", /^Disallow: \/$/m, "GPTBot training crawling is blocked");
 assert.doesNotMatch(trainingRules ?? "", /^Allow:/m, "No allow rule overrides GPTBot opt-out");
 assert.match(robots, /Sitemap: https:\/\/anastasios\.theodosiou\.me\/sitemap\.xml/);
+assert.match(robots, /Sitemap: https:\/\/anastasios\.theodosiou\.me\/feed\.xml/,
+  "Robots also advertises the article RSS feed for discovery");
 const { response: feedResponse, body: feed } = await read("/feed.xml");
 assert.ok(feedResponse.headers.get("content-type")?.includes("application/rss+xml"));
+assert.match(feedResponse.headers.get("cache-control") ?? "", /(?:^|,)\s*max-age=0(?:,|$)/i,
+  "RSS requires cache revalidation so new releases are discoverable");
+assert.match(feedResponse.headers.get("cache-control") ?? "", /must-revalidate/i);
 const articleUrls = urls.filter((url) => new URL(url).pathname.startsWith("/blog/"));
 assert.deepEqual(xmlValues(feed, "guid").sort(), articleUrls.sort(), "RSS includes exactly the published articles");
+const expectedFeedUpdate = Math.max(...publishedPosts.map((post) => Date.parse(post.updated ?? post.date)));
+assert.equal(Date.parse(xmlValues(feed, "lastBuildDate")[0]), Math.floor(expectedFeedUpdate / 1000) * 1000,
+  "RSS freshness follows actual article updates at RFC 822 second precision");
 assert.ok(!/test-article|code-blocks/.test(feed), "No draft leakage in RSS");
 console.log(`SEO checks passed: ${urls.length} sitemap pages, ${articleUrls.length} articles, ${images.size} social images, pagination, RSS, robots, and draft/404 protection.`);

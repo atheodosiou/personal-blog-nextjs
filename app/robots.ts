@@ -11,6 +11,6 @@ export default function robots(): MetadataRoute.Robots {
       // Keep search discoverability while opting out of GPTBot training crawls.
       { userAgent: "GPTBot", disallow: "/" },
     ],
-    sitemap: absoluteUrl("/sitemap.xml"),
+    sitemap: [absoluteUrl("/sitemap.xml"), absoluteUrl("/feed.xml")],
   };
 }
