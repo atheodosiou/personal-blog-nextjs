@@ -146,4 +146,14 @@ const expectedFeedUpdate = Math.max(...publishedPosts.map((post) => Date.parse(p
 assert.equal(Date.parse(xmlValues(feed, "lastBuildDate")[0]), Math.floor(expectedFeedUpdate / 1000) * 1000,
   "RSS freshness follows actual article updates at RFC 822 second precision");
 assert.ok(!/test-article|code-blocks/.test(feed), "No draft leakage in RSS");
-console.log(`SEO checks passed: ${urls.length} sitemap pages, ${articleUrls.length} articles, ${images.size} social images, pagination, RSS, robots, and draft/404 protection.`);
+const { response: llmsResponse, body: llms } = await read("/llms.txt");
+assert.ok(llmsResponse.headers.get("content-type")?.includes("text/markdown"), "llms.txt is served as Markdown");
+assert.match(llms, /^# Anastasios Theodosiou\n\n> /, "llms.txt opens with the H1 name and a summary blockquote");
+for (const url of [...articleUrls, `${canonicalOrigin}/about`, `${canonicalOrigin}/projects`, `${canonicalOrigin}/llms-full.txt`]) {
+  assert.ok(llms.includes(`](${url})`), `llms.txt links ${url}`);
+}
+const { body: llmsFull } = await read("/llms-full.txt");
+for (const url of articleUrls) assert.ok(llmsFull.includes(`URL: ${url}`), `llms-full.txt contains ${url}`);
+assert.ok(!/test-article|code-blocks/.test(llms + llmsFull), "No draft leakage in llms.txt");
+assert.ok(!/\]\(\/(?!\/)/.test(llmsFull), "llms-full.txt links are absolute");
+console.log(`SEO checks passed: ${urls.length} sitemap pages, ${articleUrls.length} articles, ${images.size} social images, pagination, RSS, llms.txt, robots, and draft/404 protection.`);

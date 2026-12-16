@@ -37,6 +37,8 @@ const posts = defineCollection({
       published: s.boolean().default(true),
       tags: s.array(s.string()).optional(),
       body: s.mdx(),
+      // Unrendered Markdown source, served to AI agents in /llms-full.txt.
+      raw: s.raw(),
       header: s.string().optional(),
       readTime: s.string(),
       devTo: s.string().optional(),
