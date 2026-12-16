@@ -86,9 +86,11 @@ the official Lighthouse CLI in a fresh headless Chrome, not PageSpeed field data
 
 ## AI discovery
 
-`robots.ts` permits search crawlers, explicitly including OpenAI's OAI-SearchBot.
-GPTBot training permission is a separate control; its previous wildcard policy
-is preserved. Search access makes content eligible for discovery, not guaranteed
+`robots.ts` permits search crawlers and names the main AI crawlers explicitly
+(GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, Claude-User,
+PerplexityBot, Google-Extended), each allowed with `/api/` excluded. GPTBot
+training crawling is allowed. `/llms.txt` is advertised with a
+`rel="describedby"` link in `<head>` and a matching `Link` header. Search access makes content eligible for discovery, not guaranteed
 to be cited or recommended.
 
 The site exposes server-rendered text, crawlable internal links, consistent

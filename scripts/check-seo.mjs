@@ -125,13 +125,15 @@ for (const path of ["/blog/test-article", "/blog/code-blocks", "/blog/not-a-real
 }
 
 const { body: robots } = await read("/robots.txt");
-assert.match(robots, /User-Agent: OAI-SearchBot\s+Allow: \//i);
 const robotGroups = robots.trim().split(/\r?\n\s*\r?\n/);
-const searchRules = robotGroups.find((group) => /User-Agent: OAI-SearchBot\s/i.test(group));
-const trainingRules = robotGroups.find((group) => /User-Agent: GPTBot\s/i.test(group));
-assert.match(searchRules ?? "", /^Disallow: \/api\/$/m, "Search excludes API endpoints");
-assert.match(trainingRules ?? "", /^Disallow: \/$/m, "GPTBot training crawling is blocked");
-assert.doesNotMatch(trainingRules ?? "", /^Allow:/m, "No allow rule overrides GPTBot opt-out");
+// AI crawlers (search, live fetch and training) may read the site and llms.txt.
+for (const bot of ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot",
+  "Claude-User", "PerplexityBot", "Google-Extended"]) {
+  const rules = robotGroups.find((group) => new RegExp(`User-Agent: ${bot}\\s`, "i").test(group));
+  assert.match(rules ?? "", /^Allow: \/$/m, `${bot} is allowed`);
+  assert.match(rules ?? "", /^Disallow: \/api\/$/m, `${bot} excludes API endpoints`);
+  assert.doesNotMatch(rules ?? "", /^Disallow: \/$/m, `${bot} is not blocked`);
+}
 assert.match(robots, /Sitemap: https:\/\/anastasios\.theodosiou\.me\/sitemap\.xml/);
 assert.match(robots, /Sitemap: https:\/\/anastasios\.theodosiou\.me\/feed\.xml/,
   "Robots also advertises the article RSS feed for discovery");
