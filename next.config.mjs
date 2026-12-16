@@ -17,6 +17,15 @@ const nextConfig = {
       })),
     ];
   },
+  async headers() {
+    return [
+      {
+        // llms.txt v2 discovery for clients that read headers, not HTML.
+        source: "/:path*",
+        headers: [{ key: "Link", value: '</llms.txt>; rel="describedby"; type="text/markdown"' }],
+      },
+    ];
+  },
   // othor next config here...
   webpack: (config, { isServer }) => {
     config.plugins.push(new VeliteWebpackPlugin());

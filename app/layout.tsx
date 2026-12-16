@@ -74,6 +74,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* llms.txt v2 discovery: https://llmstxt.org */}
+        <link rel="describedby" type="text/markdown" href="/llms.txt" />
+      </head>
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased",

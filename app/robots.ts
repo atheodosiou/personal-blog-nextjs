@@ -1,15 +1,26 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo";
 
+// AI crawlers named explicitly so the policy is visible in robots.txt.
+// A named group replaces the "*" group for that bot, so each repeats the
+// /api/ rule. /llms.txt and /llms-full.txt are allowed for all of them.
+const aiCrawlers = [
+  "GPTBot", // OpenAI training crawler
+  "OAI-SearchBot", // ChatGPT search
+  "ChatGPT-User", // ChatGPT live fetches
+  "ClaudeBot", // Anthropic crawler
+  "Claude-SearchBot", // Claude search
+  "Claude-User", // Claude live fetches
+  "PerplexityBot", // Perplexity search
+  "Google-Extended", // Gemini / Vertex AI use of Google-crawled content
+];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       // JSON endpoints (view counters, OG renderer) have no search value.
       { userAgent: "*", allow: "/", disallow: "/api/" },
-      // Search visibility in ChatGPT; this is separate from GPTBot training.
-      { userAgent: "OAI-SearchBot", allow: "/", disallow: "/api/" },
-      // Keep search discoverability while opting out of GPTBot training crawls.
-      { userAgent: "GPTBot", disallow: "/" },
+      { userAgent: aiCrawlers, allow: "/", disallow: "/api/" },
     ],
     sitemap: [absoluteUrl("/sitemap.xml"), absoluteUrl("/feed.xml")],
   };

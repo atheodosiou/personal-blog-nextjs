@@ -69,6 +69,9 @@ export function SiteFooter() {
               <a href="/feed.xml">
                 RSS feed <ArrowUpRight size={17} aria-hidden="true" />
               </a>
+              <a href="/llms.txt" aria-label="llms.txt, site summary for AI assistants">
+                llms.txt <ArrowUpRight size={17} aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>
